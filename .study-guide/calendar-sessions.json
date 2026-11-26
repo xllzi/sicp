@@ -1,0 +1,1126 @@
+{
+  "status": "provisional",
+  "basis": "依据 PLAN.md、PROGRESS.md 和 STATE.md。2026-11-10 学习者报告已完成 §2.3.4 之前的内容，跳过 Huffman 编码，从本周剩余时段进入 §2.4。下周衔接 §2.4.3 和 §2.5.1，多项式用一周。每周预留 10 小时，难度和用时为待校准估计。",
+  "weeks": [
+    {
+      "week": 1,
+      "stage": "S2 规则解释器",
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "sessions": [
+        {
+          "date": "2026-11-03",
+          "title": "加载与运行",
+          "task": "加载 simplify.scm，运行已有求导示例",
+          "criterion": "得到 (+ x x)，能指出 match 和 instantiate 的输入输出",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-11-04",
+          "title": "追踪字典传递",
+          "task": "用匹配与冲突例子追踪字典传递",
+          "criterion": "解释重复变量何时匹配失败",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-11-05",
+          "title": "修改并验证规则",
+          "task": "在现有引擎中修改一条规则，预测两类输入",
+          "criterion": "运行匹配和不匹配用例，解释规则次序或循环的影响",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "stage": "第2章 §2.4 复数表示与类型标签",
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "sessions": [
+        {
+          "title": "无序与有序集合",
+          "task": "阅读 §2.3.3 的无序、有序列表表示",
+          "criterion": "比较成员查询和集合运算的过程与增长趋势",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-10"
+        },
+        {
+          "title": "复数表示",
+          "task": "学习 §2.4.1 的直角坐标与极坐标表示",
+          "criterion": "说明两种表示如何通过相同选择器协作",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-11"
+        },
+        {
+          "title": "类型标签",
+          "task": "学习 §2.4.2 的 tagged data 和类型分派",
+          "criterion": "追踪一次操作如何依据标签选择实现",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4,
+          "date": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "stage": "第2章 §2.4 数据导向与 §2.5 通用算术",
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "sessions": [
+        {
+          "title": "数据导向与消息传递",
+          "task": "学习 §2.4.3 的分派表与消息传递，选做 2.73 或 2.75",
+          "criterion": "说明添加类型或操作时各方案的修改范围",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-17"
+        },
+        {
+          "title": "通用操作接口",
+          "task": "学习 §2.5.1 的 apply-generic 与算术包",
+          "criterion": "追踪一次操作从通用接口到具体类型过程",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-18"
+        },
+        {
+          "title": "算术包与通用谓词",
+          "task": "比较普通数、有理数与复数包的接口，选做练习 2.79 或 2.80",
+          "criterion": "用两种类型验证一个通用谓词，说明类型标签、包安装与调用者的分工",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4,
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "stage": "第2章 §2.5 混合类型",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "sessions": [
+        {
+          "title": "强制转换",
+          "task": "学习 §2.5.2 的混合类型运算和 coercion",
+          "criterion": "追踪一个混合类型操作的转换与分派",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-24"
+        },
+        {
+          "title": "类型塔",
+          "task": "学习 raising 与层级类型，选看 2.83–2.85",
+          "criterion": "解释一次提升或下降及无法转换时的边界",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-11-25"
+        },
+        {
+          "title": "混合类型验证",
+          "task": "选一个跨类型用例，比较转换前后的运算",
+          "criterion": "验证结果并说明自动转换的限制",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4,
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "stage": "第2章 §2.5 多项式与符号代数",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "sessions": [
+        {
+          "title": "多项式与项表接口",
+          "task": "读 §2.5.3 的多项式表示，对比稀疏与稠密项表，并追踪一次项表加法",
+          "criterion": "说明系数、阶次和项表的边界，验证一个含零项的加法例子",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-12-01"
+        },
+        {
+          "title": "多项式乘法",
+          "task": "沿用教材项表实现，追踪 mul-terms 如何分解乘法和调用通用运算",
+          "criterion": "验证一个小型乘法，指出系数运算在哪一层分派",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3,
+          "date": "2026-12-02"
+        },
+        {
+          "title": "多项式扩展与小结",
+          "task": "选做 2.87–2.90 的一道代表题；概览除法、有理函数与约分的接口",
+          "criterion": "用正常与零多项式用例验证扩展，说明有理函数如何复用通用运算",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4,
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "stage": "P2 双人系统",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "sessions": [
+        {
+          "date": "2026-12-08",
+          "title": "项目入口与收益表",
+          "task": "阅读 Project 2 Purpose、play-loop 与策略接口，完成 Problem 1",
+          "criterion": "收益表查询通过匹配及不存在条目的检查",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-09",
+          "title": "策略对战实验",
+          "task": "运行 Problem 2 的五种策略组合",
+          "criterion": "记录策略对阵结果，解释对手变化的影响",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-10",
+          "title": "历史分析与复杂度",
+          "task": "完成 Problem 3 并比较 Egalitarian 实现",
+          "criterion": "解释历史扫描的增长趋势，验证两个实现的行为",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "stage": "P2 策略生成",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "sessions": [
+        {
+          "date": "2026-12-15",
+          "title": "固定记忆策略",
+          "task": "完成 Problem 4：eye-for-two-eyes",
+          "criterion": "验证初始轮次与对手连续背叛的行为",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-16",
+          "title": "生成记忆策略",
+          "task": "完成 Problem 5：make-eye-for-n-eyes",
+          "criterion": "验证 n=2 与已有策略一致，并比较另一参数",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-17",
+          "title": "轮换策略",
+          "task": "完成 Problem 6：make-rotating-strategy",
+          "criterion": "验证轮换边界并比较对手改变时的表现",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "stage": "P2 组合与三人扩展",
+      "start": "2026-12-21",
+      "end": "2026-12-27",
+      "sessions": [
+        {
+          "date": "2026-12-22",
+          "title": "策略列表与修饰",
+          "task": "完成 Problem 7–8 的策略列表轮换与 gentle",
+          "criterion": "验证轮换边界和 gentleness 为 0、1 的情况",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-23",
+          "title": "三人游戏设计",
+          "task": "阅读 Problem 9 的三人收益与历史接口，设计改动",
+          "criterion": "列出 play-loop、收益表与策略参数的变化及一个例子",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-24",
+          "title": "实现三人游戏",
+          "task": "完成 Problem 9 的三人游戏核心",
+          "criterion": "三人一局可运行，收益和各人历史对应正确",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "stage": "P2 历史分析",
+      "start": "2026-12-28",
+      "end": "2027-01-03",
+      "sessions": [
+        {
+          "date": "2026-12-29",
+          "title": "三人基本策略",
+          "task": "完成 Problem 10–11 的三人基本策略和组合策略",
+          "criterion": "验证三种基本策略及一个组合策略的选择",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-30",
+          "title": "历史汇总",
+          "task": "完成 Problem 12 的历史分析与 Problem 13 的概率表示",
+          "criterion": "验证有记录和缺少对应历史时的数据结果",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2026-12-31",
+          "title": "推断策略与复盘",
+          "task": "完成 Problem 14 的策略推断并测试三人游戏",
+          "criterion": "覆盖历史不足及策略差异，记录 P2 实际耗时",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "stage": "S4 状态与环境",
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "sessions": [
+        {
+          "date": "2027-01-05",
+          "title": "赋值与局部状态",
+          "task": "学习视频 5A 和 §3.1 的局部状态示例",
+          "criterion": "解释赋值如何改变后续调用结果",
+          "difficulty": "中",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-06",
+          "title": "环境模型",
+          "task": "学习 §3.2，用环境图追踪一个有状态过程",
+          "criterion": "指出过程、帧和变量绑定之间的关系",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-07",
+          "title": "对象身份与共享",
+          "task": "对比两个独立对象和共享同一对象的调用",
+          "criterion": "先预测再运行，并用环境图解释差异",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "stage": "S4 共享与并发",
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "sessions": [
+        {
+          "date": "2027-01-12",
+          "title": "可变结构与共享",
+          "task": "阅读 §3.3 的可变对和共享结构示例",
+          "criterion": "画图说明一次修改会影响哪些引用",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-13",
+          "title": "并发交错",
+          "task": "阅读 §3.4，用共享变量构造两种执行顺序",
+          "criterion": "列出不同交错产生的结果及原因",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-14",
+          "title": "约束或模拟片段",
+          "task": "选 §3.3 中一个模拟器或约束片段追踪状态变化",
+          "criterion": "解释一次状态传播，并说明并发次序影响",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "stage": "P3 图搜索",
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "sessions": [
+        {
+          "date": "2027-01-19",
+          "title": "图与接口",
+          "task": "阅读 Project 3 图、节点、边与搜索接口",
+          "criterion": "画出含环小图并说明访问与相邻节点接口",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-20",
+          "title": "遍历与访问",
+          "task": "阅读 search.scm 并实现或补全指定搜索过程",
+          "criterion": "在含环图上终止，访问到预期节点",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-21",
+          "title": "搜索策略比较",
+          "task": "验证并比较广度与深度搜索的访问顺序",
+          "criterion": "记录同一图的两种顺序并解释差异",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "stage": "P3 建立索引",
+      "start": "2027-01-25",
+      "end": "2027-01-31",
+      "sessions": [
+        {
+          "date": "2027-01-26",
+          "title": "索引表示",
+          "task": "分析文档、词与节点的索引接口",
+          "criterion": "说明如何从节点内容建立词到节点的映射",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-27",
+          "title": "索引构建",
+          "task": "实现项目要求的索引构建与查询",
+          "criterion": "同一关键词返回预期节点，处理不存在的词",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-01-28",
+          "title": "查询结果核对",
+          "task": "用项目图数据比较即时搜索和索引查询",
+          "criterion": "多个词的两种查询结果一致",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "stage": "P3 实验与优化",
+      "start": "2027-02-01",
+      "end": "2027-02-07",
+      "sessions": [
+        {
+          "date": "2027-02-02",
+          "title": "测量基线",
+          "task": "分别测量动态搜索、建索引及索引查询成本",
+          "criterion": "记录数据规模及各环节耗时",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-03",
+          "title": "替换索引表示",
+          "task": "选择并实现项目要求的索引表示优化",
+          "criterion": "替换后正常与缺失词查询仍正确",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-04",
+          "title": "复核性能与解释",
+          "task": "复测优化后的索引并比较两种查询方式",
+          "criterion": "解释预计算成本和查询成本的取舍",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 15,
+      "stage": "P4 系统阅读",
+      "start": "2027-02-08",
+      "end": "2027-02-14",
+      "sessions": [
+        {
+          "date": "2027-02-09",
+          "title": "对象与消息",
+          "task": "阅读 Project 4 对象系统，追踪 ask 和消息查找",
+          "criterion": "画出一个对象的消息处理路径",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-10",
+          "title": "世界与类关系",
+          "task": "阅读 objtypes.scm、setup.scm，整理类和场景关系",
+          "criterion": "画出关键类关系及几个地点的连接",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-11",
+          "title": "运行并探索对象",
+          "task": "完成预热交互和 Computer Exercise 1 的对象观察",
+          "criterion": "走动、取放物品，并解释位置与 self 的变化",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "stage": "P4 人物与隐藏",
+      "start": "2027-02-15",
+      "end": "2027-02-21",
+      "sessions": [
+        {
+          "date": "2027-02-16",
+          "title": "查询持有物",
+          "task": "完成 Computer Exercise 2 的持有物查询",
+          "criterion": "覆盖按类型、名称查询以及空结果",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-17",
+          "title": "感知人物",
+          "task": "完成 Computer Exercise 3 的人物位置感知",
+          "criterion": "展示人物及所在位置，并解释消息调用",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-18",
+          "title": "隐藏戒指",
+          "task": "完成 Computer Exercise 4 的隐藏对象及感知调整",
+          "criterion": "验证持有与不持有戒指的可见性差异",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "stage": "P4 魔杖与法术",
+      "start": "2027-02-22",
+      "end": "2027-02-28",
+      "sessions": [
+        {
+          "date": "2027-02-23",
+          "title": "魔杖设计",
+          "task": "阅读 Computer Exercise 5，设计持有者、目标和法术接口",
+          "criterion": "说明无持有者、无法术及有效施法的行为",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-24",
+          "title": "实现魔杖",
+          "task": "实现 ZAP/WAVE，复用现有对象协议",
+          "criterion": "正常施法及无法术情形可运行",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-02-25",
+          "title": "法术与目标",
+          "task": "完成 Computer Exercise 6 的法术扩展与目标检查",
+          "criterion": "用有效和无效目标验证新增法术",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 18,
+      "stage": "P4 人物扩展与自主设计",
+      "start": "2027-03-01",
+      "end": "2027-03-07",
+      "sessions": [
+        {
+          "date": "2027-03-02",
+          "title": "学生与教授",
+          "task": "推进 Computer Exercises 7–8 的角色行为",
+          "criterion": "通过互动展示学生和教授各自的行为",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-03",
+          "title": "防御与角色",
+          "task": "推进 Computer Exercises 9–10 的防御和角色扩展",
+          "criterion": "覆盖攻击与防御交互的正常例子",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-04",
+          "title": "自主类与收尾",
+          "task": "完成 Exercise 11 的自主新类及剩余规定扩展",
+          "criterion": "实际交互验证新类，说明设计和边界",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 19,
+      "stage": "S5 流与延迟",
+      "start": "2027-03-08",
+      "end": "2027-03-14",
+      "sessions": [
+        {
+          "date": "2027-03-09",
+          "title": "流的接口",
+          "task": "学习视频 6A 与 §3.5 的流构造和访问",
+          "criterion": "解释流头、延迟的流尾以及首次求值",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-10",
+          "title": "无限流",
+          "task": "构造一个无限流并取有限前缀",
+          "criterion": "验证有限前缀，解释为何不会计算整个序列",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-11",
+          "title": "记忆化",
+          "task": "比较流尾重复访问时是否记忆计算结果",
+          "criterion": "用可观察例子解释重复求值与记忆化的差别",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 20,
+      "stage": "S5 流的应用",
+      "start": "2027-03-15",
+      "end": "2027-03-21",
+      "sessions": [
+        {
+          "date": "2027-03-16",
+          "title": "流组合",
+          "task": "学习视频 6B 与 §3.5 的流映射或过滤",
+          "criterion": "组合一个流处理过程并验证前几个结果",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-17",
+          "title": "按需求值追踪",
+          "task": "追踪带筛选或递归定义的流的有限前缀",
+          "criterion": "指出哪些表达式被迫求值",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-18",
+          "title": "流与状态比较",
+          "task": "用一个简单序列比较流式和有状态建模",
+          "criterion": "解释时间、共享与记忆化的差异",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 21,
+      "stage": "S6 eval/apply",
+      "start": "2027-03-22",
+      "end": "2027-03-28",
+      "sessions": [
+        {
+          "date": "2027-03-23",
+          "title": "求值器结构",
+          "task": "学习视频 7A 与 §4.1 中 eval/apply 结构",
+          "criterion": "指出表达式分类、环境与过程应用的职责",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-24",
+          "title": "追踪表达式",
+          "task": "追踪一个变量绑定和过程调用的求值",
+          "criterion": "画出表达式、环境和控制的变化",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-25",
+          "title": "扩展设计",
+          "task": "选择一个小语法形式并设计其语义和用例",
+          "criterion": "给出正常与边界输入及预期结果",
+          "difficulty": "中高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 22,
+      "stage": "S6 求值策略",
+      "start": "2027-03-29",
+      "end": "2027-04-04",
+      "sessions": [
+        {
+          "date": "2027-03-30",
+          "title": "实现语法扩展",
+          "task": "在教材求值器中实现已设计的小语法形式或转换",
+          "criterion": "正常与边界例子按预期求值",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-03-31",
+          "title": "惰性求值",
+          "task": "学习 §4.2 代表例子，比较严格与惰性求值",
+          "criterion": "用短例子解释哪些表达式被延迟",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-01",
+          "title": "非确定性计算",
+          "task": "阅读 §4.3 代表程序并追踪一次搜索",
+          "criterion": "区分严格、惰性和非确定性计算的行为",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 23,
+      "stage": "P5 求值器入口",
+      "start": "2027-04-05",
+      "end": "2027-04-11",
+      "sessions": [
+        {
+          "date": "2027-04-06",
+          "title": "启动 Meval",
+          "task": "完成 Project 5 Exercise 1：运行解释器并添加基本过程",
+          "criterion": "新过程在目标解释器中可调用",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-07",
+          "title": "补全 if",
+          "task": "完成 Exercise 2 的可省略 alternative 的 if",
+          "criterion": "验证真分支、假分支及已有形式",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-08",
+          "title": "直接实现循环",
+          "task": "开始 Exercise 3 的 do...while 语法和直接求值",
+          "criterion": "说明循环语义，完成语法选择器和基本执行",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 24,
+      "stage": "P5 特殊形式",
+      "start": "2027-04-12",
+      "end": "2027-04-18",
+      "sessions": [
+        {
+          "date": "2027-04-13",
+          "title": "循环测试",
+          "task": "完成 Exercise 3 的 do...while 并验证边界",
+          "criterion": "验证循环体至少执行一次及退出条件",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-14",
+          "title": "顺序绑定",
+          "task": "实现 Exercise 4 的 let*",
+          "criterion": "验证空绑定及后续绑定引用前序变量",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-15",
+          "title": "撤销赋值设计",
+          "task": "阅读 Exercise 5，设计绑定历史与 unset!",
+          "criterion": "画出连续赋值、撤销及无历史的状态变化",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 25,
+      "stage": "P5 撤销与转换",
+      "start": "2027-04-19",
+      "end": "2027-04-25",
+      "sessions": [
+        {
+          "date": "2027-04-20",
+          "title": "撤销赋值实现",
+          "task": "完成 Exercise 5 的 unset! 与绑定历史",
+          "criterion": "验证多次撤销、无历史及变量作用域",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-21",
+          "title": "循环语法转换",
+          "task": "完成 Exercise 6，将 do...while 转为基础表达式",
+          "criterion": "相同例子在直接求值和转换方式下结果一致",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-22",
+          "title": "布尔短路转换",
+          "task": "推进 Exercise 7 的 and/or 语法转换",
+          "criterion": "验证短路、副作用及空参数边界",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 26,
+      "stage": "P5 捕获与收尾",
+      "start": "2027-04-26",
+      "end": "2027-05-02",
+      "sessions": [
+        {
+          "date": "2027-04-27",
+          "title": "case 转换",
+          "task": "完成 Exercise 8 的 case 语法转换",
+          "criterion": "验证匹配、不匹配及默认分支",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-28",
+          "title": "名字捕获",
+          "task": "完成 Exercise 9 的名字捕获反例和静态分析",
+          "criterion": "构造捕获例子，解释检测或修复方式",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-04-29",
+          "title": "核心练习整合",
+          "task": "补齐 Exercises 1–9 并回归关键用例",
+          "criterion": "区分宿主、解释器和目标程序，解释扩展结果",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 27,
+      "stage": "S7 查询语言",
+      "start": "2027-05-03",
+      "end": "2027-05-09",
+      "sessions": [
+        {
+          "date": "2027-05-04",
+          "title": "事实与查询",
+          "task": "学习视频 8A 和 §4.4 的事实、查询与变量",
+          "criterion": "写一组事实并得到预期简单查询结果",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-05",
+          "title": "规则与合一",
+          "task": "学习规则应用，比较模式匹配与合一",
+          "criterion": "用一个变量绑定例子说明二者区别",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-06",
+          "title": "枚举与终止",
+          "task": "构造递归规则并观察结果枚举",
+          "criterion": "解释一个可得到结果及一个可能不终止的查询",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 28,
+      "stage": "S8 寄存器机器",
+      "start": "2027-05-10",
+      "end": "2027-05-16",
+      "sessions": [
+        {
+          "date": "2027-05-11",
+          "title": "机器模型",
+          "task": "学习视频 9A 和 §5.1 的寄存器、数据通路与控制器",
+          "criterion": "解释一个小机器的状态与指令",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-12",
+          "title": "运行寄存器程序",
+          "task": "在课程模拟器运行小型寄存器程序",
+          "criterion": "记录寄存器变化及终止结果",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-13",
+          "title": "递归与栈",
+          "task": "比较递归与迭代版本的栈操作",
+          "criterion": "通过轨迹说明调用与尾递归的差别",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 29,
+      "stage": "S8 显式控制求值",
+      "start": "2027-05-17",
+      "end": "2027-05-23",
+      "sessions": [
+        {
+          "date": "2027-05-18",
+          "title": "求值器控制器",
+          "task": "学习视频 9B、10A 和 §5.4 的显式控制求值器",
+          "criterion": "指出表达式、环境、继续点和栈的作用",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-19",
+          "title": "求值轨迹",
+          "task": "追踪短表达式的显式控制求值",
+          "criterion": "解释过程调用时寄存器与栈的变化",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-20",
+          "title": "编译器入口",
+          "task": "学习 §5.5 的编译输出与基本指令序列",
+          "criterion": "说明一个短表达式对应的控制转移",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 30,
+      "stage": "S8 编译与存储",
+      "start": "2027-05-24",
+      "end": "2027-05-30",
+      "sessions": [
+        {
+          "date": "2027-05-25",
+          "title": "编译执行",
+          "task": "追踪同一短表达式编译后的执行",
+          "criterion": "比较编译代码与求值器的控制路径",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-26",
+          "title": "存储回收",
+          "task": "按需学习 §5.3，画一个对象存活与回收的内存图",
+          "criterion": "区分可达对象与可回收对象",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-05-27",
+          "title": "跨层解释",
+          "task": "整合表达式、环境、控制和存储的追踪",
+          "criterion": "用同一程序说明各层契约与关系",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 31,
+      "stage": "缓冲与整合一",
+      "start": "2027-05-31",
+      "end": "2027-06-06",
+      "sessions": [
+        {
+          "date": "2027-06-01",
+          "title": "补齐未完成阶段",
+          "task": "根据实际进度处理尚未达到的项目或课程成果",
+          "criterion": "记录一个阻塞点及已验证结果",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-06-02",
+          "title": "求值器扩展验证",
+          "task": "复查自己完成的求值器扩展与语义",
+          "criterion": "正常和边界用例可复现，并解释预期",
+          "difficulty": "高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-06-03",
+          "title": "执行轨迹整合",
+          "task": "整理同一短程序在求值器与机器中的轨迹",
+          "criterion": "解释环境、控制与栈的对应关系",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    },
+    {
+      "week": 32,
+      "stage": "缓冲与整合二",
+      "start": "2027-06-07",
+      "end": "2027-06-13",
+      "sessions": [
+        {
+          "date": "2027-06-08",
+          "title": "补充边界案例",
+          "task": "针对已有实现补充遗漏的边界输入",
+          "criterion": "记录结果并解释一个边界行为",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-06-09",
+          "title": "独立解释与归属",
+          "task": "整理教材框架、AI 帮助和独立完成部分",
+          "criterion": "能够说明局部扩展的设计和帮助来源",
+          "difficulty": "中高",
+          "estimate": "2–3 小时",
+          "reserved": 3
+        },
+        {
+          "date": "2027-06-10",
+          "title": "最终复盘",
+          "task": "核对阶段完成标准与课程目标，补齐剩余缺口",
+          "criterion": "形成扩展验证与跨层解释，列出仍需继续的内容",
+          "difficulty": "高",
+          "estimate": "3–4 小时",
+          "reserved": 4
+        }
+      ]
+    }
+  ]
+}

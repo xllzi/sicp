@@ -1,0 +1,32 @@
+(load "deriv.scm")
+(define (put op type item) (2d-put! op type item))
+(define (get op type) (2d-get op type))
+
+(define (deriv exp var)
+  (cond ((number? exp) 0)
+        ((variable? exp) (if (same_variable? exp var) 1 0))
+        (else ((get 'deriv (operator exp)) (operands exp)
+                                           var))))
+
+(define (operator exp) (car exp))
+(define (operands exp) (cdr exp))
+
+(define (install_deriv_package)
+  (define (deriv_sum ops var)
+    (make_sum (deriv (car ops) var)
+              (deriv (cadr ops) var)))
+  (define (deriv_product ops var)
+    (make_sum (make_product (car ops) (deriv (cadr ops) var))
+              (make_product (deriv (car ops) var) (cadr ops))))
+  (put 'deriv '+ deriv_sum)
+  (put 'deriv '* deriv_product)
+  'done)
+
+(load "prac/ex2.56.scm")
+
+(define (install_exponent_package)
+  (define (deriv_exponent ops var)
+    (make_product (make_product (cadr ops) (make_exponentiation (car ops) (- (cadr ops) 1)))
+                (deriv (car ops) var)))
+  (put 'deriv '** deriv_exponent)
+  'done)

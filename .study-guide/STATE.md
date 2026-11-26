@@ -1,19 +1,47 @@
 # Study state
 
 ## Goal
-- Outcome: Trace and build a small rule interpreter with matching, skeleton instantiation, and recursive simplification.
-- Why it matters: Lecture 4A turns the individual symbolic-transformation rules previously written as deriv branches into rule data interpreted by reusable machinery.
+- Outcome: Understand how polynomial arithmetic demonstrates hierarchical generic operations and type coercion.
+- Why it matters: Polynomial arithmetic shows how the generic operation framework scales to complex nested structures where coefficients can themselves be polynomials.
 
 ## Current loop
-- Material entry: [L4A.2 and L4A.6, runnable matcher and rule interpreter in PROGRESS.md](PROGRESS.md).
-- Problem: Read and experiment with the requested concrete implementation without conflating agent-authored code with learner implementation evidence.
-- Next learner action: Load simplify.scm and run (dsimp '(d (+ (* x x) 3) x)); use the runnable source as the reference for subsequent exploration, without another required orientation quiz.
-- Mode: exploration
-- Verification target: Runnable example produces (+ x x); later learner application traces match's final recursive dictionary argument or adapts a rule. Agent test success is artifact verification, not learner mastery. Closure application remains unverified.
-- Latest result: pass — agent supplied the requested four Scheme files and tests/rule-system.scm. All 43 checks passed normally and from /tmp with --no-init-file, covering matcher failure/bindings, instantiation, arithmetic skeleton evaluation, rule restart, captured rule sets, and rule-driven differentiation. Learner source exploration not checked yet.
-- Advancement decision: continue — deliver the explicitly requested implementation and examples. Learner says code review is unnecessary; do not add further review steps or require the skipped closure quiz.
+- Material entry: §2.5.3 Example: Symbolic Algebra
+- Problem: What comes next after polynomial arithmetic?
+- Next learner action: Continue reading §2.5.3 (hierarchies of types, lines 7837+), move to Chapter 3, or choose another direction.
+- Mode: decision
+- Verification target: none
+- Latest result: Completed polynomial arithmetic foundation and exercises 2.88 (subtraction), 2.91 (division). Implementation in `prac/ex2.91.scm` includes `sub_terms` via generic negation and `div_terms` via long division algorithm.
 
 ## Evidence
+- Observed Exercise 2.76 answer: Learner reversed the slicing for explicit dispatch and message passing (said explicit dispatch is column-sliced and additive for new types; message passing row-sliced and additive for new operations). Data-directed answer (both are new table entries) correct at the table level. Assistant corrected using the §2.4.2 `real-part` cond and the §2.4.3 opening weakness (lines 6799-6805) plus the rows sentence (line ~7036). Learner then answered message passing for frequent new types and explicit dispatch for frequent new operations, both correct.
+- Observed Exercise 2.75 completion: Learner wrote the message-passing `make_from_mag_ang` structure correctly unaided. Assistant fixed two typos at the learner's request (`dsipatch`, `'image_part`). MIT Scheme: z = (2, π/4) gives magnitude 2, angle .785..., real/imag ≈ 1.41421; (3, 0) gives (3 0).
+- Observed Exercise 2.73c completion: At the learner's request the assistant renamed user-defined hyphenated names to snake_case in `deriv.scm`, `prac/ex2.56.scm`, `prac/ex2.73.scm` (e.g. `make_sum`, `same_variable?`, `install_deriv_package`) and removed the `make_product` alias. Learner's rule logic unchanged. 11 data-directed checks pass including `(** x 3)`→`(* 3 (** x 2))`; old-style deriv + ex2.56 and tests/rule-system.scm (43) still pass. The final fix was a naming fix by the assistant, not learner work.
+- Observed 2.73c second attempt: Learner fixed parameter names and switched to operand-list access (`(car ops)` base, `(cadr ops)` exponent). Only remaining error: calls `make-exponentiation` while `prac/ex2.56.scm` defines `make_exponentiation`. With an alias supplied in a scratch session (learner file unchanged), MIT Scheme gave `(* 3 (** x 2))`, `(* (* 2 (* 2 x)) 2)`, `(* 2 (+ x 1))`, and 0 for `(** y 3)`. Rule logic is verified; the one-name fix is pending.
+- Observed 2.73c first attempt: Learner created a separate `install-exponent-package` and registered it correctly with `(put 'deriv '** deriv-exponent)` unaided (key convention now transferred). Body was copied from `deriv_exponentiation`: refers to `x`/`v` instead of parameters `ops`/`var`, calls `make-exponentiation` (file defines `make_exponentiation`), and uses whole-expression `base`/`exponent` instead of operand-list selectors. MIT Scheme: `Unbound variable: v`. Fix pending.
+- Observed Exercise 2.73b completion: After two focused corrections (missing load; wrong operation key/item in `put`), `prac/ex2.73.scm` registers `deriv-sum`/`deriv-product` under `'deriv` with types `'+`/`'*`. MIT Scheme checks passed: `(+ x 3)`→1, `(* x y)`→y, `(* (* x y) (+ x 3))`→`(+ (* x y) (* y (+ x 3)))`, `(* x x)`→`(+ x x)`, number and other variable →0. Product rule on operand lists was correct on the first attempt; the table key convention needed hints.
+- Observed 2.73b second attempt: Learner added `(load "deriv.scm")` and now registers `deriv-sum`/`deriv-product` (item argument fixed). Operation key still `'make-sum`/`'make-product`, so `(get 'deriv '+)` returns #f; same error. Assistant named the first `put` argument as the remaining mismatch.
+- Observed 2.73b first attempt: `deriv-product` correct on operand list (car/cadr, product rule). Registration wrong: learner put `make-sum`/`make-product` under keys `'make-sum`/`'make-product` instead of `deriv-sum`/`deriv-product` under `'deriv`; file also lacks `(load "deriv.scm")`. MIT Scheme: `Unbound variable: variable?`, then `The object #f is not applicable` once deriv.scm was loaded. Assistant pointed to the lookup key in `deriv`; fix pending.
+- Observed 2.73b request: Learner did not recall the `deriv` procedures and felt the task needed too much context. Assistant supplied the two rules, the constructor contracts, and a completed sum clause as a worked example; the product clause is left to the learner.
+- Observed Exercise 2.73a: Learner answered that numbers and variables have no type tag. Correct in direction; the assistant added that `(car exp)` fails on non-pairs and that primitive types are only observable through predicates.
+- Observed U31 registration: For a third representation storing `(imag . real)`, the learner gave the internal selector `(cdr z)` and the registration `(put 'real-part '(swapped) real-part)` without hints. The learner did not explain the list-form key; the assistant connected it to `(map type-tag args)` and footnotes 45–46.
+- Observed U28 design and work argument: The learner proposed converting the trees to lists and reusing the list operation, implemented the correct composition for union, and explained that a fixed sequence of linear operations remains linear. They also identified partitioning the two trees' entries and balancing the result as separate decisions in a direct tree implementation. With input sizes `m` and `n`, the composition is bounded by `O(m+n)`. See [U28](PROGRESS.md#set-representations) for the learner's completion report and local check.
+- Observed U27 work comparison: The learner counted one `make_tree` per node and concluded `O(n)`. The assistant supplemented the argument with constant local work, the number of empty calls, and the single initial `length` traversal.
+- Observed U27 tree trace: After a one-node worked example, the learner correctly predicted the tree and remainder for the three-node call. For the textbook input the learner calculated `left_size = 2` and verbally matched the whole tree. The nested-list notation required a correction.
+- Observed U26b work comparison: After receiving the complexity derivation on request, the learner explained that the first version builds the two lists and joins them with `append`, whereas the second adds entries to an existing result list. The learner identified the source of the savings. The asymptotic bounds were supplied by the assistant.
+- Observed U26a suffix trace: The learner identified `(7 9 11)` as the suffix passed to the left-subtree call. The assistant supplied the general output order and the corresponding Figure 2.16 outputs. A learner proof for arbitrary trees was not assessed.
+- Observed U26a list-operation correction: The learner originally used `cons` with the complete tree list as its first argument. After seeing the empty-tree counterexample, the learner identified `append` as the correct operation.
+- Observed U24 lookup cost: The learner counted three node visits (`7 → 9 → 11`) in the branching tree and six in the right-only chain, then correctly related worst-case lookup to the root-to-deepest-leaf path.
+- Observed U23 tree membership: The learner traced `7 → 3 → 5` and explained that all entries in the skipped subtree at `7` exceed `7`, while all entries in the skipped subtree at `3` are smaller than `3`. The learner stopped on equality.
+- Observed Exercise 2.62 completion: The learner wrote both empty cases and the three merge branches, then fixed the outer `cond` after a focused syntax hint. Eight exact-output MIT Scheme checks passed. The learner explained `O(m+n)` using constant work and at least one consumed element per step, with immediate return of the remaining list when either input is empty.
+- Observed Exercise 2.59 completion: After focused hints about the argument roles and empty-input return, the learner corrected the recursive call and supplied base cases for both empty inputs. Seven order-independent MIT Scheme checks passed. Independent design of the base case was not assessed.
+- Observed intersection growth comparison: The learner correctly bounded ordered intersection by the total `2n` elements consumed at a rate of at least one per step. They bounded unordered intersection by `n` membership queries at up to `n` inspections each.
+- Observed ordered intersection trace: The learner gave `(1,2)`, `(3,2)`, `(3,3)`, `(6,8)`, `(10,8)`, `(10,10)`, advanced the correct list or lists each time, and obtained `'(3 10)`.
+- Observed membership trace: The learner explained that ruling out 4 requires scanning the whole unordered list, while the increasing-order guarantee lets the ordered version stop upon reaching 6.
+- Observed closure report: Learner said simplifier is a closure customized by the rules passed in, and skipped Exercise 2.57. Accepted as a learner report; no two-rule-set demonstration. L4A.5 closed on this statement at the learner's request.
+- Observed skip: Learner declined the rule-extension task with 跳过 after the trace. No prediction evidence collected; treat as an exercise skipped at learner request, not as a failed attempt.
+- Observed syntactic-matching question: Learner asked whether (* x 2) and (* 2 x) are recognized as the same expression, i.e. assumed algebraic equality suffices for a match. Agent showed equal? returns #f and that the repeated (? e) conflicts; the pending (- (* x 2) (* 2 x)) prediction is the check. Also asked for help reading instantiate; agent supplied the three-branch reading and two small examples (worked example level).
+- Observed product-rule trace: Learner bound u ↦ x and v ↦ x correctly, then gave (* x x), substituting into the pattern. After a focused hint distinguishing pattern from skeleton, learner produced (+ (* x (d x x)) (* (d x x) x)), then (+ (* x 1) (* 1 x)), then (+ x x), attributing the changes to (d x x) → 1 and the two multiply-by-one rules. Assisted correction; the initial pattern/skeleton confusion is recorded for review.
+- Observed Lecture 4A matcher checkpoint: Learner stated '((? a) (? b) (? a)) against '(1 2 1) binds a ↦ 1 and b ↦ 2, and the '(1 2 3) case fails at the third element where a already holds 1. Asked how failed travels, learner answered only "直接返回failed". Correct at the level of short-circuiting, but the layer-by-layer return and the line-33 check were not spelled out. Readiness to continue is established; a fuller traversal explanation is unverified.
 - Observed Lecture 4A termination checkpoint: Learner explicitly predicted both alternating swap results and nontermination. The simplifier control contract is demonstrated for this example; no termination proof for arbitrary rule sets is claimed.
 - Observed Lecture 4A simplifier checkpoint: Learner gave (+ (* 1 x) (* 1 y)) followed by (+ x y) under ordered distribution and multiplication-by-one rules. This demonstrates continuation on instantiated replacements without expanding the complete recursive call graph.
 - Observed instantiator-code trace: Initial cdr result omitted its list wrapper. After the corrected : and (a) intermediate values were supplied, learner correctly reconstructed '(: a). Agent connects this unchanged marker to the need for special substitution dispatch. Completion is assisted; independent car/cdr reliability remains a review item.
@@ -36,19 +64,17 @@
 - Not yet demonstrated: Apply the tree-recursion cases to the concrete `count-leaves` example; independently derive all Exercise 2.26 output shapes; implement and test `deep-reverse`; implement the Exercise 2.32 subset recurrence; implement mobile selectors and weight operations; substitution proof for the procedural-pair contract; algebraic derivation of the interval-width identity; error guard for Exercise 2.10.
 
 ## Misconceptions and gaps
-- [ ] Deferred Exercise 2.38: both list-fold answers omitted the initial empty list; commutativity alone was proposed as sufficient. Division answers were correct. MIT Scheme verified the retained empty lists and a commutative-average counterexample. Revisit grouping and the seed if folds return; this does not block quotation.
-- [ ] Distinguish a selector's input expression from its returned value when tracing nested applications; earlier attempts conflated `(car 'A 'B)` with `'A`. Revisit only if it affects a later task.
-- [ ] Exercise 2.10 error signaling remains unverified; return to it if the interval-arithmetic route resumes.
+- [ ] Assumes algebraically equal expressions match — asked whether (* x 2) and (* 2 x) are the same — noted during L4A work but not blocking current progress.
+- [ ] Exercise 2.10 error signaling remains unverified from earlier interval arithmetic work.
 
 ## Scaffolding
-- Current support reference: matcher.scm, instantiater.scm, simplifier.scm, simplify.scm. Agent-authored learning reconstruction of Lecture 4A supplied at explicit request. Skeleton evaluation deliberately uses an explicit arithmetic operator table (+ - * / expt/**), rather than general Scheme environment evaluation. Dictionary storage and full environment-model mechanics can wait.
-- Current support for the next action: full solution
-- Removal condition: Gather learner evidence through source exploration or a meaningful rule adaptation; do not count receiving runnable code as independent implementation.
+- Current support reference: §2.5.1-2.5.2 on generic operations and coercion provides the foundation for polynomial arithmetic.
+- Current support for the next action: The generic arithmetic system uses `apply-generic` to dispatch operations based on type tags.
 
 ## Review and transfer
-- Review when: Revisit quotation versus evaluated list construction in a later constructor application; current constructor passed with a supplied fallback line. Revisit safe whole-input base cases in the next recursive symbolic-data implementation; revisit the fold seed and grouping when accumulation next becomes relevant; revisit abstraction barriers in symbolic differentiation.
-- Transfer task: Revisit `Finding` in `/home/Qtmd/Projects/shrimp` when designing a stable consumer interface; direct-field dependency has already been identified.
-- Open questions: Whether the learner can independently derive the tree-recursive cases from the structure; concrete `count-leaves` trace and independent Exercise 2.26 output derivation remain pending. Exercise 2.32's omit/include completeness explanation remains pending; its implementation was previously verified.
+- Review when: Revisit quotation versus evaluated list construction in later symbolic work if needed.
+- Transfer task: Apply the generic operations pattern when designing extensible systems in `/home/Qtmd/Projects/shrimp`.
+- Open questions: How deep can the type hierarchy go in polynomial arithmetic?
 
 ## Project connection
 - Keep SICP text and learner attempts as the primary study evidence; use relevant `shrimp` examples to test transfer from SICP ideas.
