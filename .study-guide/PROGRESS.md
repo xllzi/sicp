@@ -1,16 +1,13 @@
 # Study progress
 
-## Session scope
+## Recent progress
 
-- **Outcome.** Understand how polynomial arithmetic demonstrates hierarchical generic operations and type coercion.
-- **Material.** [U34](#systems-with-generic-operations), §2.5.3 Example: Symbolic Algebra
-- **Completion check.** Trace polynomial addition through the abstraction layers and explain how coefficients can themselves be polynomials.
+- 2026-12-23 — §3.2. After a caller-scope prediction, the learner traced dispatch and deposit to the same enclosing account environment and distinguished environment lifetime from stack lifetime. Tutor clarified tail calls and the separate guess bindings in sqrt_iter and good_enough?.
 
 ## Resume point
 
-- **Current position.** Completed §2.5.1-2.5.2 on generic operations and cross-type coercion. Starting §2.5.3 on polynomial arithmetic.
-- **Next entry.** Read the polynomial arithmetic opening (lines 7553–7672) covering the design decisions, `poly` representation, and term-list abstraction.
-- **Active learner step.** See [STATE.md](STATE.md#current-loop) for the current task and check.
+- **2026-12-23 session close.** S4. Covered §3.2 core ideas through selected examples.
+- **Suggested continuation.** §3.3–3.3.1, sicp.txt lines 9205–9247. Compare rebinding a name with mutating a pair shared by two names.
 
 ## Material route
 
@@ -71,6 +68,18 @@ The learner closed this thread after the closure checkpoint. The skipped rule ex
 | U32 | S3 | `sicp.txt`, §2.5.1 Generic Arithmetic Operations (lines 6947–7261) | Trace operation dispatch through the table and understand package installation | completed | Learner traced two-level dispatch in Exercise 2.77, understanding how `apply-generic` strips tags and dispatches to package-specific operations. |
 | U33 | S3 | `sicp.txt`, §2.5.2 Combining Data of Different Types (lines 7316–7552) | Understand cross-type operations through coercion and identify design tradeoffs | completed | Learner identified infinite recursion in Exercise 2.81's identity coercion and demonstrated understanding of the coercion mechanism. |
 | U34 | S3 | `sicp.txt`, §2.5.3 Example: Symbolic Algebra, polynomial arithmetic (lines 7553–7813) | Understand polynomial arithmetic as a hierarchical generic system | completed | Read poly abstraction, add/mul operations using generic operations on coefficients, sparse vs dense representation choice, data-directed recursion concept. Exercise 2.87 (=zero?) shown but skipped. Exercise 2.88 (subtraction via negation) and 2.91 (division via long division) implemented in `prac/ex2.91.scm`. |
+
+Chapter 2 closed by learner report on 2026-12-13. U35 (type hierarchies) and U36 (rational functions) are retired from the route. Individual coverage was not reported.
+
+### Assignment and local state
+
+| Unit | Stage | Source and exact location | Purpose and completion criterion | Status | Completion evidence |
+| --- | --- | --- | --- | --- | --- |
+| U37 | S4 | Chapter 3 introduction through §3.1.1, lines 8089–8188 | Trace the balance across successful and rejected withdrawals | covered | Assistant supplied the trace including the rejected withdrawal. |
+| U38 | S4 | §3.1.1, lines 8189–8358 | Predict whether two calls share state and explain why | completed | Explained separate frames for two accounts and a shared balance for two names bound to one closure. |
+| U39 | S4 | §3.1.2, lines 8360–8465 | Explain how generator state affects reuse of the sampling loop | completed | Learner identified the change to cesaro_test. Tutor supplied the direct-state comparison. |
+| U40 | S4 | §3.1.3, lines 8500–8697 | Explain why substitution fails with set! and why order matters | covered | Learner explained locations and order dependence. Tutor corrected the two-assignment trace. |
+| U41 | S4 | §3.2–3.2.4, lines 8772–9204 | Trace captured bindings across calls | completed (2026-12-23, started same day) | Learner located the persistent balance and explained the extra let frame in [Ex 3.10](../prac/ex3.10.scm). Used the account example from Ex 3.11 for shared state. Tutor supplied the numerical alias trace and contrasted recursive and iterative factorial. |
 
 ### Chapter 2 overview
 

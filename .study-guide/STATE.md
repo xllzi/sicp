@@ -1,18 +1,20 @@
 # Study state
 
 ## Goal
-- Outcome: Understand how polynomial arithmetic demonstrates hierarchical generic operations and type coercion.
-- Why it matters: Polynomial arithmetic shows how the generic operation framework scales to complex nested structures where coefficients can themselves be polynomials.
+- [S4](PLAN.md#stage-plan). Explain how sharing affects observable changes to mutable data.
 
 ## Current loop
-- Material entry: §2.5.3 Example: Symbolic Algebra
-- Problem: What comes next after polynomial arithmetic?
-- Next learner action: Continue reading §2.5.3 (hierarchies of types, lines 7837+), move to Chapter 3, or choose another direction.
-- Mode: decision
-- Verification target: none
-- Latest result: Completed polynomial arithmetic foundation and exercises 2.88 (subtraction), 2.91 (division). Implementation in `prac/ex2.91.scm` includes `sub_terms` via generic negation and `div_terms` via long division algorithm.
+- Material entry: [Suggested continuation](PROGRESS.md#resume-point).
+- Next learner action: Predict what a second name observes when a shared pair changes.
+- Teaching decision: Reuse the account alias example if needed. Keep physical storage details optional.
 
 ## Evidence
+- 2026-12-23, U41: Learner distinguished environment lifetime from call lifetime and identified the common enclosing environment for two methods. The tutor clarified that same-named parameters in separate calls have distinct bindings. Revisit only if relevant.
+- 2026-12-17, U40: Learner reproduced the substitution error, explained variables as locations holding changing values and identified assignment order as significant. Tutor corrected the successive reads to 25, 5, 6. Independent tracing remains unverified.
+- Learner connected identity across time to lecture 5A. Discussed reassignment vs object mutation and the distinction between abstraction barriers and modularity.
+- U39: Learner identified who maintains generator state and localized the third draw to cesaro_test in the modular design.
+- U38: Learner distinguished separate make_withdraw frames from two names for one procedure sharing a balance binding.
+- U34: Exercises 2.88 and 2.91 were implemented in `prac/ex2.91.scm` using `sub_terms` and `div_terms`.
 - Observed Exercise 2.76 answer: Learner reversed the slicing for explicit dispatch and message passing (said explicit dispatch is column-sliced and additive for new types; message passing row-sliced and additive for new operations). Data-directed answer (both are new table entries) correct at the table level. Assistant corrected using the §2.4.2 `real-part` cond and the §2.4.3 opening weakness (lines 6799-6805) plus the rows sentence (line ~7036). Learner then answered message passing for frequent new types and explicit dispatch for frequent new operations, both correct.
 - Observed Exercise 2.75 completion: Learner wrote the message-passing `make_from_mag_ang` structure correctly unaided. Assistant fixed two typos at the learner's request (`dsipatch`, `'image_part`). MIT Scheme: z = (2, π/4) gives magnitude 2, angle .785..., real/imag ≈ 1.41421; (3, 0) gives (3 0).
 - Observed Exercise 2.73c completion: At the learner's request the assistant renamed user-defined hyphenated names to snake_case in `deriv.scm`, `prac/ex2.56.scm`, `prac/ex2.73.scm` (e.g. `make_sum`, `same_variable?`, `install_deriv_package`) and removed the `make_product` alias. Learner's rule logic unchanged. 11 data-directed checks pass including `(** x 3)`→`(* 3 (** x 2))`; old-style deriv + ex2.56 and tests/rule-system.scm (43) still pass. The final fix was a naming fix by the assistant, not learner work.
@@ -68,8 +70,7 @@
 - [ ] Exercise 2.10 error signaling remains unverified from earlier interval arithmetic work.
 
 ## Scaffolding
-- Current support reference: §2.5.1-2.5.2 on generic operations and coercion provides the foundation for polynomial arithmetic.
-- Current support for the next action: The generic arithmetic system uses `apply-generic` to dispatch operations based on type tags.
+- When tracing mutations, distinguish the binding from the object it refers to.
 
 ## Review and transfer
 - Review when: Revisit quotation versus evaluated list construction in later symbolic work if needed.
